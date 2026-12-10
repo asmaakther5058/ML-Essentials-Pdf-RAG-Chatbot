@@ -50,3 +50,4 @@ Other real mistakes the AI made while building the project:
   example "open" until the next heading, so definitions after it were glued into the
   example chunk. Found in the `--dump` output; fixed by making the example exactly the
   title block plus its body block.
+
