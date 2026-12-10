@@ -1,24 +1,60 @@
-<div align="center">
+ <div align="center">
 
-# 📘 ML Essentials PDF Chatbot
+# 📘 Machine Learning Essentials -· PDF Chatbot
 
-**A retrieval-augmented chatbot that answers questions *only* from the book
-*Machine Learning Essentials*: it reads tables, understands figures, does the maths in Python,
-cites every source, and says "I don't know" when the book has no answer.**
+### A book-grounded RAG chatbot that reads text, tables, figures and formulas, and admits when the book has no answer
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-free%20tier-4285F4?logo=google&logoColor=white)
 ![PyMuPDF](https://img.shields.io/badge/PDF-PyMuPDF-red)
+![LLM](https://img.shields.io/badge/LLM-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
+![Search](https://img.shields.io/badge/search-NumPy%20%2B%20BM25-013243?logo=numpy&logoColor=white)
 ![Tests](https://img.shields.io/badge/unit%20tests-20%20passing-brightgreen)
-![Evaluation](https://img.shields.io/badge/evaluation-28%2F28%20%2B%2012%2F12-brightgreen)
+![Evaluation](https://img.shields.io/badge/evaluation-28%2F28%20%C2%B7%2012%2F12-brightgreen)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
-*NidusLab AI/ML intern task*
+[Overview](#overview) •
+[API](#api) •
+[Architecture](#architecture) •
+[Quick start](#quick-start) •
+[Design choices](#design-choices) •
+[Evaluation](#evaluation) •
+[Limitations](#limitations) •
+[Documentation](#documentation)
 
 </div>
 
 ---
+
+<a id="overview"></a>
+## 📌 Overview
+
+A **Python + FastAPI** chatbot that answers questions from **one source only**: the 48-page
+textbook *Machine Learning Essentials* (9 chapters + appendix, 15 tables, 18 figures).
+It was built for the NidusLab AI/ML internship task. Every answer:
+
+- 📍 **cites its sources**: section, PDF page, and table or figure label, taken from the index and never made up by the model;
+- 📊 **reads tables and figures**: tables stay whole as Markdown, and figures are searchable through checked text descriptions;
+- 🧮 **does the maths in Python** with the book's own formulas and shows the working;
+- 🚫 **says "I don't know"** when the book has no answer, and **corrects false premises** instead of agreeing with them.
+
+Real answers from the evaluation run:
+
+| Challenge | Question | Bot's answer (short) | Source returned |
+|---|---|---|---|
+| 📊 **Tables** | Which algorithms are slow to scale to big data? | k-nearest neighbours and kernel SVM | Table A.1.1, p.47 |
+| 🖼️ **Figures** | Loan tree: income above 40k, debt ratio 0.5. Approve? | **Rejected**: income > 40k → debt ratio 0.5 > 0.45 → Reject | Figure 7.1.1, p.33 |
+| 🧮 **Calculations** | House-price model: 70 m², 5 years old. Price? | 40 + 2.1 × 70 − 1.5 × 5 = **179.5** thousand dollars (calculated in Python) | §3.2, p.16 |
+| 🔁 **Worked example, new numbers** | Medical test, but 10% of people have the disease? | 950 of 1,400 positives are true ≈ **68%** | §2.2, p.11 |
+| ⚠️ **False premise** | Lasso handles correlated features well, so it's best, right? | No: lasso keeps one and drops the others; ridge handles them well | Table 3.5.1, p.18 |
+| 🚫 **Not in the book** | What default learning rate does XGBoost use? | *I don't know. The book does not cover this.* | none |
+
+<p align="center">
+  <img src="docs/images/figure_7_1_1_loan_tree.png" alt="Figure 7.1.1: loan decision tree from the book" width="640">
+  <br>
+  <em>Figure 7.1.1, rendered from the PDF by <code>scripts/describe_figures.py</code>. The chatbot answers the loan question by walking this tree through its saved text description.</em>
+</p>
 
 ## ✨ Highlights
 
@@ -30,13 +66,15 @@ cites every source, and says "I don't know" when the book has no answer.**
 | 🧮 | **Exact maths** | The LLM writes an expression; Python calculates it with a safe `ast` evaluator |
 | 🔎 | **Hybrid search** | Gemini embeddings + BM25 keywords, merged with Reciprocal Rank Fusion |
 | 📌 | **Trustworthy citations** | Section, page and table/figure label come from our own metadata, never from the LLM |
-| 🙅 | **Honest refusals** | "I don't know" with empty sources for questions outside the book |
 | 🌐 | **API + web page** | `POST /ask`, Swagger docs at `/docs`, and a small chat page at `/` |
 
-## 💬 Example
+<a id="api"></a>
+## 💬 API
 
 ```http
 POST /ask
+Content-Type: application/json
+
 {"question": "Loan tree: income above 40k, debt ratio 0.5. Approve?"}
 ```
 
@@ -47,7 +85,7 @@ POST /ask
 }
 ```
 
-A calculation question also shows its working:
+A calculation answer also shows its working:
 
 ```text
 Q: House-price model: 70 m², 5 years old. Price?
@@ -58,6 +96,14 @@ A: The predicted price of the house is 179.5 thousand dollars, calculated as
      40 + 2.1 * 70 - 1.5 * 5 = 179.5
 ```
 
+| Endpoint | Purpose |
+|---|---|
+| `POST /ask` | Ask a question → `answer` + `sources` |
+| `GET /health` | Is the index loaded and the API key set? |
+| `GET /docs` | Interactive Swagger docs |
+| `GET /` | Chat web page |
+
+<a id="architecture"></a>
 ## 🏗️ Architecture
 
 ```mermaid
@@ -82,6 +128,7 @@ flowchart LR
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+<a id="quick-start"></a>
 ## 🚀 Quick start
 
 **Needs:** Python 3.10+ and a free Gemini API key from <https://aistudio.google.com/apikey>.
@@ -150,6 +197,7 @@ docker run -p 8000:8000 --env-file .env ml-chatbot
 | `PDF_PATH` | `data/Machine_Learning_Essentials.pdf` | |
 | `TOP_K` | `6` | Chunks given to the LLM |
 
+<a id="design-choices"></a>
 ## 🧠 Design choices
 
 <details open>
@@ -236,6 +284,7 @@ always included. With 150 chunks a numpy dot product is instant, so no vector da
 | Invalid calculation | answer still returned with "(Could not calculate: ...)" |
 </details>
 
+<a id="evaluation"></a>
 ## 📈 Evaluation
 
 Every answer was checked by hand against the expected answer and the expected page/label.
@@ -254,6 +303,7 @@ These are the scores after fixing what testing found. Earlier runs had real mist
 a wrong "Yes", a wrong "I don't know", and broken calculation placeholders. The report explains
 each one and why it happened (prompt, LLM or code).
 
+<a id="limitations"></a>
 ## ⚠️ Limitations
 
 - **Figure answers depend on the saved descriptions.** A detail that is not in a description
@@ -288,13 +338,33 @@ each one and why it happened (prompt, LLM or code).
 │   ├── Machine_Learning_Essentials.pdf
 │   ├── figure_descriptions.json
 │   └── figures/             rendered figure PNGs (not in git, made by describe_figures.py)
+├── docs/images/         images used in this README
 ├── tests/               unit tests, evaluation questions and results
 ├── static/index.html    chat page
 ├── ARCHITECTURE.md · TEST_REPORT.md · AI_USAGE.md
 └── Dockerfile · requirements.txt · .env.example
 ```
 
-## 🤖 AI usage
+<a id="documentation"></a>
+## 📑 Documentation
 
-AI tools were used during development. What they did and what was checked by hand is listed
-in [AI_USAGE.md](AI_USAGE.md).
+| Document | Contents |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the PDF becomes chunks and how a question becomes an answer, with a code map |
+| [TEST_REPORT.md](TEST_REPORT.md) | All 40 evaluation questions, the scores, and the real mistakes found and fixed |
+| [AI_USAGE.md](AI_USAGE.md) | Which AI tools were used, for what, and what was checked by hand |
+
+---
+
+<div align="center">
+
+Built with Python · FastAPI · PyMuPDF · FAISS · Google Gemini
+
+### 👩‍💻 Author
+
+**Asma Akther**
+Computer Science & Engineering student, AIUB
+
+[![GitHub](https://img.shields.io/badge/GitHub-asmaakther5058-181717?logo=github)](https://github.com/asmaakther5058)
+
+</div>
