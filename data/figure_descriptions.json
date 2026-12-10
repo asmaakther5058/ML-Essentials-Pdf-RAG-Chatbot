@@ -1,0 +1,110 @@
+{
+ "Figure 1.5.1": {
+  "page": 8,
+  "caption": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+  "description": "Flowchart of the machine learning workflow made of eight boxes connected by arrows. Top row, left to right: Define problem -> Collect & clean data -> Engineer features -> Train model. From Train model an arrow goes down to Evaluate on validation set. Bottom row, right to left: Evaluate on validation set -> Tune hyperparameters -> Final test set check -> Deploy & monitor. A curved arrow goes from Tune hyperparameters back up to Train model (the tuning loop). A dashed orange arrow labelled 'new data' goes from Deploy & monitor back up to Collect & clean data (retraining loop). Deploy & monitor is highlighted in orange as the last step. Order of steps: 1 Define problem, 2 Collect & clean data, 3 Engineer features, 4 Train model, 5 Evaluate on validation set, 6 Tune hyperparameters (loops back to Train model), 7 Final test set check, 8 Deploy & monitor (new data loops back to Collect & clean data).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 2.2.1": {
+  "page": 12,
+  "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a two- dimensional Gaussian with strongly correlated features.",
+  "description": "Two panels. Left panel titled 'Univariate Gaussian densities': three bell curves over x from -6 to 6, y axis from 0 to about 0.55. Legend: blue mu = 0, sigma = 1 (peak about 0.40 at x = 0); orange mu = 0, sigma = 2 (wider and flatter, peak about 0.20 at x = 0); green mu = 2, sigma = 0.7 (narrow and tall, peak about 0.57 at x = 2). Smaller sigma gives a taller, narrower curve; the mean sets where the peak is. Right panel titled 'Bivariate Gaussian, rho = 0.7': filled contour plot over x1 and x2 from -3 to 3; the contours are ellipses centred at (0, 0) stretched along the diagonal from bottom-left to top-right, showing strongly positively correlated features (correlation 0.7).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 2.3.1": {
+  "page": 13,
+  "caption": "Figure 2.3.1. Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+  "description": "Two panels showing gradient descent paths (orange dots joined by lines) on elliptical contour lines of a long, narrow valley over weights w1 (horizontal, -3 to 3) and w2 (vertical, -3 to 3). The minimum is marked with a red star at (0, 0). Both start near (2.6, 2.4). Left panel 'Learning rate eta = 0.1': the path moves smoothly and steadily in a curve down to the star, converging. Right panel 'Learning rate eta = 0.6': the path zig-zags back and forth across the valley (from about (2.6, 2.4) to (-2.1, 1.0) to (1.7, 0.4) to (-1.3, 0.15) ...), overshooting each time before oscillating towards the minimum along w2 = 0. Message: a modest learning rate converges smoothly; a large one zig-zags.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 3.2.1": {
+  "page": 16,
+  "caption": "Figure 3.2.1. A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+  "description": "Scatter plot of 30 noisy observations (blue dots) with Feature x on the horizontal axis (0 to 10) and Target y on the vertical axis (about 4 to 26). An orange least-squares line is drawn, labelled 'Fit: y-hat = 1.91x + 3.43' (slope 1.91, intercept 3.43). Grey dotted vertical segments join each point to the line; these are the residuals. At x = 0 the line is at about 3.4 and at x = 10 at about 22.5.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 3.3.1": {
+  "page": 17,
+  "caption": "Figure 3.3.1. Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+  "description": "Three panels of polynomial regression on the same 15 noisy blue sample points (x from 0 to 1, y from about -1.2 to 1.4). The grey dashed curve is the true underlying pattern, one cycle of a sine wave (up to about 1 at x = 0.25, down to about -1 at x = 0.75). Panel 'Degree 1 (underfit)': an orange straight line falling from about 1.2 to -1.1; it cannot follow the wave. Panel 'Degree 3 (good fit)': an orange curve that closely follows the dashed sine wave. Panel 'Degree 12 (overfit)': an orange curve that passes through almost every point but swings wildly between them, shooting far off the chart near x = 0 and near x = 0.8 to 1.0.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 3.4.1": {
+  "page": 18,
+  "caption": "Figure 3.4.1. As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+  "description": "Line chart of Error (vertical axis, 0 to 1.4) against Model complexity (horizontal axis, increasing to the right, no numbers). Legend: Bias squared (blue) falls from about 1.25 to about 0.05 as complexity grows; Variance (orange) rises from about 0.03 to about 1.13; Expected test error (red) is U-shaped, starting near 1.36, reaching its lowest value of about 0.70 in the middle and rising again to about 1.26; Irreducible noise (grey dotted) is a flat line at about 0.08. A vertical dashed line labelled 'sweet spot' marks the middle complexity where expected test error is lowest, which is also where the bias squared and variance curves cross (both about 0.31).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 4.1.1": {
+  "page": 21,
+  "caption": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+  "description": "Two panels. Left panel 'Sigmoid sigma(z) = 1/(1 + e^-z)': an S-shaped blue curve over z from about -8 to 8, rising from 0 to 1; dotted lines show that at z = 0 the output is exactly 0.5; around z = -5 it is near 0 and around z = 5 it is near 1. Right panel 'Logistic regression: P(y = 1 | x)': two groups of points over x1 and x2 (both -4 to 4): blue points (class 0) in the lower left and red points (class 1) in the upper right. Background colour shows the predicted probability of class 1 from 0.00 (blue) to above 0.90 (red), with a colour bar marked 0.00, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90. A straight black line running from upper left to lower right is the decision boundary where the probability is 0.5. A few points lie on the wrong side of the line.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 5.2.1": {
+  "page": 25,
+  "caption": "Figure 5.2.1. Five-fold cross-validation. Every example is used for validation exactly once.",
+  "description": "Diagram of five-fold cross-validation. Legend: grey-blue = training fold, orange = validation fold. Five horizontal bars, Round 1 to Round 5, each split into five equal blocks. In Round 1 the first block is orange (validation) and the other four are training; in Round 2 the second block is orange; in Round 3 the third; in Round 4 the fourth; in Round 5 the fifth. Each round produces a score (score 1 to score 5). Text below: 'Cross-validation score = average of the five scores'. Every example is used for validation exactly once.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 5.3.1": {
+  "page": 27,
+  "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+  "description": "ROC curves: True positive rate (vertical, 0 to 1) against False positive rate (horizontal, 0 to 1). Legend: Logistic regression (AUC = 0.86), blue stepped curve; k-NN (k = 15) (AUC = 0.95), orange curve, which bows more strongly towards the top-left corner (true positive rate about 0.92 at false positive rate 0.14); Random guess, grey dashed diagonal line from (0, 0) to (1, 1). The k-NN classifier with k = 15 is the stronger of the two classifiers on this test data, because its curve is higher and its AUC (0.95) is larger than logistic regression's (0.86).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 5.5.1": {
+  "page": 27,
+  "caption": "Figure 5.5.1. Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+  "description": "Line chart of Loss (vertical, 0 to 1.2) against Epoch (horizontal, 0 to 100). Training loss (blue) falls from about 1.19 and keeps decreasing slowly to about 0.05 at epoch 100. Validation loss (orange) falls from about 1.26 to a minimum of about 0.17 around epoch 76, then rises slightly to about 0.19 by epoch 100. A vertical dashed line labelled 'early stop' is at about epoch 76, where validation loss is lowest. After this line the gap between the two curves widens, which signals overfitting.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 6.1.1": {
+  "page": 29,
+  "caption": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy- five oversmooth.",
+  "description": "Three panels showing decision regions of k-nearest neighbours on two interleaved crescent-shaped classes (blue points and red points), with the background shaded blue or red by predicted class. Panel 'k = 1': a very jagged boundary with small islands around individual points, following every noisy point (overfits). Panel 'k = 15': a smooth boundary that follows the crescent shapes well. Panel 'k = 75': an almost straight diagonal boundary that ignores the crescent shape (oversmooths, underfits). No axis numbers are shown.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 7.1.1": {
+  "page": 33,
+  "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+  "description": "Decision tree for loan approval, two levels. Root question: 'Income above 40k?'. If NO, go to 'Has guarantor?': if yes -> Approve; if no -> Reject. If YES (income above 40k), go to 'Debt ratio above 0.45?': if yes (debt ratio above 0.45) -> Reject; if no (debt ratio 0.45 or below) -> Approve. Rules: (1) income <= 40k AND has guarantor -> Approve. (2) income <= 40k AND no guarantor -> Reject. (3) income > 40k AND debt ratio > 0.45 -> Reject. (4) income > 40k AND debt ratio <= 0.45 -> Approve. Example: income above 40k with debt ratio 0.5 -> 0.5 is above 0.45 -> Reject.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 7.1.2": {
+  "page": 34,
+  "caption": "Figure 7.1.2. Three impurity measures for a two-class group, as the proportion of one class varies.",
+  "description": "Line chart of three impurity measures for a two-class group. Horizontal axis: Proportion of class 1, p, from 0 to 1. Vertical axis: Impurity, 0 to 1. Entropy (bits), blue: a dome from 0 at p = 0 up to 1.0 at p = 0.5 and back to 0 at p = 1. Gini x2 (Gini index multiplied by two), orange: a slightly narrower dome, also 0 at the ends and 1.0 at p = 0.5. Misclassification, green: a triangle from 0 at p = 0 up to 0.5 at p = 0.5 and back to 0 at p = 1. All three are zero for a pure group and largest when the classes are evenly mixed (p = 0.5).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 7.3.1": {
+  "page": 36,
+  "caption": "Figure 7.3.1. Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+  "description": "Two panels. Left panel 'Maximum-margin hyperplane': blue points (lower left) and red points (upper right) over x1 and x2 from -4 to 4. A solid black straight line separates them diagonally (decision boundary); two grey dashed parallel lines on either side mark the edges of the margin. Three points on the margin edges are circled: these are the support vectors (one blue near (-0.9, -0.3) and two red near (0.3, 1.0) and (1.0, 0.05)). Right panel 'RBF kernel boundary': two interleaved crescent-shaped classes (blue upper crescent, red lower crescent) over x1 from about -1.5 to 2.5 and x2 from -1 to 1.5; a curved black boundary winds between the crescents, separating them with a nonlinear shape.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 8.1.1": {
+  "page": 39,
+  "caption": "Figure 8.1.1. A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight—46 parameters in all, including biases.",
+  "description": "Diagram of a fully connected feed-forward neural network with four layers from left to right: Input layer with 3 nodes, Hidden 1 with 4 nodes, Hidden 2 with 4 nodes, Output layer with 2 nodes (output in orange). Every node in one layer has an arrow to every node in the next layer: 3 x 4 = 12 arrows, then 4 x 4 = 16 arrows, then 4 x 2 = 8 arrows (36 weights). With one bias per hidden and output unit (4 + 4 + 2 = 10 biases), the total is 46 parameters, as the caption says.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 8.2.1": {
+  "page": 39,
+  "caption": "Figure 8.2.1. Common activation functions.",
+  "description": "Line chart of four activation functions over z from -4 to 4 (vertical axis -1.5 to 3). Sigmoid (blue): S-shaped, from near 0 up to near 1, equal to 0.5 at z = 0. tanh (orange): S-shaped from -1 to 1, equal to 0 at z = 0. ReLU (green): 0 for all negative z, then a straight line equal to z for positive z (reaches 3 at z = 3). Leaky ReLU (purple dashed): the same as ReLU for positive z, but with a small negative slope for negative z (about -0.4 at z = -4).",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 9.1.1": {
+  "page": 43,
+  "caption": "Figure 9.1.1. k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+  "description": "Three scatter-plot panels showing k-means with three clusters of points (grey, light green, teal). Black crosses mark the three centroids. 'After 1 iteration': the centroids are in poor positions; one cross sits between the green and teal groups and one is at the far lower right edge of the teal group. 'After 2 iterations': the crosses have moved closer to the centres of the three groups. 'After 10 iterations': each cross sits in the middle of one of the three groups (top grey group, lower-left green group, lower-right teal group). No axis numbers are shown.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ },
+ "Figure 9.3.1": {
+  "page": 45,
+  "caption": "Figure 9.3.1. Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+  "description": "Two panels. Left panel 'Principal directions': correlated 2-D data points (blue) spread along a diagonal line from lower left to upper right over x1 (-4 to 6) and x2 (-3 to 4). Two arrows from the centre: a long red arrow labelled PC1 along the long diagonal direction of greatest spread, and a short orange arrow labelled PC2 perpendicular to it. Right panel 'Scree plot (8x8 digit images)': explained variance ratio (0 to 1) against Component number (0 to 64). Blue bars (Individual) start at about 0.15 for the first component and fall quickly towards zero. An orange curve (Cumulative) rises steeply, then flattens, reaching 0.9 (grey dotted line) at about 20 components and close to 1.0 at about 40 to 50 components. So about 20 of the 64 components keep 90% of the variation.",
+  "described_by": "Claude (vision) from the rendered PNG in data/figures/, checked by hand against the book"
+ }
+}

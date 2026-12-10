@@ -1,0 +1,523 @@
+[
+ {
+  "id": 1,
+  "category": "text",
+  "question": "What is data leakage, and what classic example does the book give?",
+  "expected": "Information not available at prediction time, or from the evaluation data, gets into training, making the model look better than it is. Classic example: calculating feature averages for scaling on the full dataset before splitting it.",
+  "expected_section": "5.1 Splitting the Data",
+  "expected_page": 24,
+  "expected_label": "",
+  "bot_answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training, which makes a model appear far better than it really is. A classic example of data leakage is calculating feature averages for scaling on the full dataset before splitting it.",
+  "bot_sources": [
+   {
+    "section": "5.1 Splitting the Data",
+    "page": 24,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 2,
+  "category": "text",
+  "question": "Why is a '95% accurate' medical test mostly wrong when the disease is rare?",
+  "expected": "Because the prior matters: with 1% prevalence, of 590 positives in 10,000 people only 95 (about 16%) are true cases.",
+  "expected_section": "2.2 Probability and Uncertainty",
+  "expected_page": 11,
+  "expected_label": "",
+  "bot_answer": "A 95% accurate medical test is mostly wrong when the condition is rare because the prior matters, as a large pool of healthy individuals generates enough false positives to dwarf the true cases among the small number of sick people.",
+  "bot_sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 3,
+  "category": "text",
+  "question": "Is dropout used when the network makes predictions?",
+  "expected": "No. Dropout switches off a fraction of units only during training steps; all units are used when making predictions.",
+  "expected_section": "8.4 Training Networks Well",
+  "expected_page": 41,
+  "expected_label": "",
+  "bot_answer": "Dropout is not used when the network makes predictions, as all units are active during this phase.",
+  "bot_sources": [
+   {
+    "section": "8.4 Training Networks Well",
+    "page": 41,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 4,
+  "category": "text",
+  "question": "What problem does k-means++ initialisation solve?",
+  "expected": "k-means can settle at a local optimum depending on where centroids start; k-means++ spreads the starting centroids apart and greatly reduces this risk.",
+  "expected_section": "9.1 Clustering",
+  "expected_page": 43,
+  "expected_label": "",
+  "bot_answer": "The k-means++ initialisation solves the risk of the k-means algorithm settling down at a local optimum by spreading the starting centroids apart.",
+  "bot_sources": [
+   {
+    "section": "9.1 Clustering",
+    "page": 43,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 5,
+  "category": "text",
+  "question": "Neural networks have convex objectives, so gradient descent always finds the best solution, right?",
+  "expected": "False premise. The book says linear regression, logistic regression and SVMs have convex objectives; neural networks do NOT.",
+  "expected_section": "2.3 Optimisation",
+  "expected_page": 12,
+  "expected_label": "",
+  "bot_answer": "Neural networks do not have convex objectives, so gradient descent does not necessarily find the best possible one as it would for a convex objective with no misleading local dips.",
+  "bot_sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 12,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 6,
+  "category": "table",
+  "question": "Which algorithms are slow to scale to big data?",
+  "expected": "k-nearest neighbours and kernel SVM (Table A.1.1).",
+  "expected_section": "A.1 Algorithm Selection Guide",
+  "expected_page": 47,
+  "expected_label": "Table A.1.1",
+  "bot_answer": "According to Table A.1.1, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+  "bot_sources": [
+   {
+    "section": "A.1 Algorithm Selection Guide",
+    "page": 47,
+    "type": "table",
+    "label": "Table A.1.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 7,
+  "category": "table",
+  "question": "Does ridge regression set weights to exactly zero?",
+  "expected": "No. Only lasso sets weights exactly to zero; ridge rarely does (Table 3.5.1).",
+  "expected_section": "3.5 Regularisation",
+  "expected_page": 18,
+  "expected_label": "Table 3.5.1",
+  "bot_answer": "Ridge regression does not set weights to exactly zero, according to Table 3.5.1.",
+  "bot_sources": [
+   {
+    "section": "3.5 Regularisation",
+    "page": 18,
+    "type": "table",
+    "label": "Table 3.5.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 8,
+  "category": "table",
+  "question": "Which activation function has an output range of -1 to 1, and what is it typically used for?",
+  "expected": "tanh: centred on zero, saturates, common in recurrent nets (Table 8.2.1).",
+  "expected_section": "8.2 Activation Functions",
+  "expected_page": 40,
+  "expected_label": "Table 8.2.1",
+  "bot_answer": "According to Table 8.2.1, the tanh activation function has an output range of -1 to 1, is centred on zero, saturates, and is commonly used in recurrent nets.",
+  "bot_sources": [
+   {
+    "section": "8.2 Activation Functions",
+    "page": 40,
+    "type": "table",
+    "label": "Table 8.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 9,
+  "category": "table",
+  "question": "Between bagging and gradient boosting, which one mainly reduces bias, and what base learner does it typically use?",
+  "expected": "Gradient boosting mainly reduces bias and uses shallow trees (Table 7.2.1).",
+  "expected_section": "7.2 Ensemble Methods",
+  "expected_page": 35,
+  "expected_label": "Table 7.2.1",
+  "bot_answer": "Gradient boosting mainly reduces bias and typically uses shallow trees.",
+  "bot_sources": [
+   {
+    "section": "7.2 Ensemble Methods",
+    "page": 35,
+    "type": "table",
+    "label": "Table 7.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 10,
+  "category": "table",
+  "question": "My model has low training error but high validation error. What is the diagnosis and what remedies does the book suggest?",
+  "expected": "Overfitting (high variance). Remedies: more data, regularisation, simpler model, early stopping, augmentation (Table 5.5.1).",
+  "expected_section": "5.5 Diagnosing Problems",
+  "expected_page": 28,
+  "expected_label": "Table 5.5.1",
+  "bot_answer": "As shown in Table 5.5.1, low training error and high validation error indicate overfitting (high variance). The book suggests remedies including more data, regularisation, simpler model, early stopping, and augmentation.",
+  "bot_sources": [
+   {
+    "section": "5.5 Diagnosing Problems",
+    "page": 28,
+    "type": "table",
+    "label": "Table 5.5.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 11,
+  "category": "table",
+  "question": "In the toy housing dataset, what is the price and age of house 3?",
+  "expected": "House 3: 65 m2, 1 bedroom, 32 years old, 2.1 km from centre, price 190 ($1000), i.e. $190,000 (Table 1.2.1).",
+  "expected_section": "1.2 Data, Features and Targets",
+  "expected_page": 6,
+  "expected_label": "Table 1.2.1",
+  "bot_answer": "In Table 1.2.1, house 3 has an age of 32 years and a price of 190 thousand dollars.",
+  "bot_sources": [
+   {
+    "section": "1.2 Data, Features and Targets",
+    "page": 6,
+    "type": "table",
+    "label": "Table 1.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 12,
+  "category": "figure",
+  "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+  "expected": "No, reject: income above 40k -> debt ratio above 0.45? 0.5 is above 0.45 -> Reject (Figure 7.1.1).",
+  "expected_section": "7.1 Decision Trees",
+  "expected_page": 33,
+  "expected_label": "Figure 7.1.1",
+  "bot_answer": "Based on Figure 7.1.1, the loan is rejected because the income is above 40k and the debt ratio of 0.5 is above the 0.45 threshold.",
+  "bot_sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 33,
+    "type": "figure",
+    "label": "Figure 7.1.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 13,
+  "category": "figure",
+  "question": "In the loan decision tree, what happens to an applicant whose income is not above 40k but who has a guarantor?",
+  "expected": "Approve (Figure 7.1.1).",
+  "expected_section": "7.1 Decision Trees",
+  "expected_page": 33,
+  "expected_label": "Figure 7.1.1",
+  "bot_answer": "According to Figure 7.1.1, the loan is approved because following the decision tree for an income not above 40k leads to the question 'Has guarantor?', and having a guarantor results in an approval.",
+  "bot_sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 33,
+    "type": "figure",
+    "label": "Figure 7.1.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 14,
+  "category": "figure",
+  "question": "In the ROC curve figure, which classifier is stronger and what are the AUC values?",
+  "expected": "k-NN (k=15) with AUC 0.95 is stronger than logistic regression with AUC 0.86 (Figure 5.3.1).",
+  "expected_section": "5.3 Measuring Classification Performance",
+  "expected_page": 27,
+  "expected_label": "Figure 5.3.1",
+  "bot_answer": "As shown in Figure 5.3.1, the k-NN (k = 15) classifier is the stronger of the two classifiers because its curve is higher and its AUC is larger. The AUC value for the k-NN classifier is 0.95, and the AUC value for logistic regression is 0.86.",
+  "bot_sources": [
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 27,
+    "type": "figure",
+    "label": "Figure 5.3.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 15,
+  "category": "figure",
+  "question": "In the gradient descent figure, which learning rate zig-zags across the valley?",
+  "expected": "The large learning rate, eta = 0.6, zig-zags; eta = 0.1 converges smoothly (Figure 2.3.1).",
+  "expected_section": "2.3 Optimisation",
+  "expected_page": 13,
+  "expected_label": "Figure 2.3.1",
+  "bot_answer": "As shown in Figure 2.3.1, a large learning rate (eta = 0.6) causes the gradient descent path to zig-zag back and forth across the valley, overshooting the minimum each time.",
+  "bot_sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "type": "figure",
+    "label": "Figure 2.3.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 16,
+  "category": "figure",
+  "question": "How many parameters does the network in Figure 8.1.1 have, and what layers does it have?",
+  "expected": "46 parameters including biases; 3 inputs, two hidden layers of 4 units, 2 outputs.",
+  "expected_section": "8.1 From Neurons to Networks",
+  "expected_page": 39,
+  "expected_label": "Figure 8.1.1",
+  "bot_answer": "According to Figure 8.1.1, the network has 46 parameters in total, including biases. Its layers consist of an input layer with three inputs, two hidden layers of four units each, and an output layer with two outputs.",
+  "bot_sources": [
+   {
+    "section": "8.1 From Neurons to Networks",
+    "page": 39,
+    "type": "figure",
+    "label": "Figure 8.1.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 17,
+  "category": "figure",
+  "question": "Around which epoch does early stopping happen in the training and validation loss figure?",
+  "expected": "Around epoch 75-76, where validation loss is lowest (only visible in Figure 5.5.1).",
+  "expected_section": "5.5 Diagnosing Problems",
+  "expected_page": 27,
+  "expected_label": "Figure 5.5.1",
+  "bot_answer": "According to Figure 5.5.1, early stopping happens at about epoch 76, where the validation loss reaches its lowest point.",
+  "bot_sources": [
+   {
+    "section": "5.5 Diagnosing Problems",
+    "page": 27,
+    "type": "figure",
+    "label": "Figure 5.5.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 18,
+  "category": "calculation",
+  "question": "House-price model: 70 m², 5 years old. Price?",
+  "expected": "$179,500: 40 + 2.1 x 70 - 1.5 x 5 = 179.5 thousand dollars.",
+  "expected_section": "3.2 Fitting by Least Squares",
+  "expected_page": 16,
+  "expected_label": "",
+  "bot_answer": "The predicted price of the house is 179.5 thousand dollars, calculated as 40 + 2.1 * 70 - 1.5 * 5 according to the fitted model in Section 3.2.\n\nWorking (calculated in Python):\n  40 + 2.1 * 70 - 1.5 * 5 = 179.5",
+  "bot_sources": [
+   {
+    "section": "Exercises (Chapter 3)",
+    "page": 19,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 19,
+  "category": "calculation",
+  "question": "Using the book's house-price model, what is the predicted price of a 120 m² house that is 10 years old?",
+  "expected": "40 + 2.1 x 120 - 1.5 x 10 = 277 thousand dollars ($277,000).",
+  "expected_section": "3.2 Fitting by Least Squares",
+  "expected_page": 16,
+  "expected_label": "",
+  "bot_answer": "The predicted price of the house is 40 + 2.1 * 120 + (-1.5) * 10, which evaluates to 277 thousand dollars.\n\nWorking (calculated in Python):\n  40 + 2.1 * 120 + (-1.5) * 10 = 277",
+  "bot_sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 20,
+  "category": "calculation",
+  "question": "A logistic regression model gives a weighted score of z = 2 for an example. What probability does the sigmoid give?",
+  "expected": "sigmoid(2) = 1 / (1 + e^-2) = about 0.881 (formula 4.1.1).",
+  "expected_section": "4.1 Logistic Regression",
+  "expected_page": 20,
+  "expected_label": "",
+  "bot_answer": "The sigmoid function gives a probability of 0.8808 for a weighted score of 2.\n\nWorking (calculated in Python):\n  1 / (1 + exp(-2)) = 0.8808",
+  "bot_sources": [
+   {
+    "section": "4.1 Logistic Regression",
+    "page": 20,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 21,
+  "category": "calculation",
+  "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent (there are 100 frauds in total). What are its precision and recall?",
+  "expected": "Precision = 95/300 = 31.7%; recall = 95/100 = 95% (Table 5.3.2).",
+  "expected_section": "5.3 Measuring Classification Performance",
+  "expected_page": 26,
+  "expected_label": "Table 5.3.2",
+  "bot_answer": "The precision of the fraud model is 31.67% (95 out of 300 flagged transactions are real) and the recall is 95% (95 out of 100 total frauds are caught).\n\nWorking (calculated in Python):\n  95 / 300 * 100 = 31.67\n  95 / 100 * 100 = 95",
+  "bot_sources": [
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "Exercises (Chapter 5)",
+    "page": 28,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "type": "table",
+    "label": "Table 5.3.2"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 22,
+  "category": "calculation",
+  "question": "In the medical-test example, what fraction of positive results are true cases if the disease affects 10% of people (same 95% detection and 5% false alarm rates)?",
+  "expected": "Out of 10,000: 1,000 ill -> 950 positive; 9,000 healthy -> 450 false positives. 950 / 1,400 = about 67.9%.",
+  "expected_section": "2.2 Probability and Uncertainty",
+  "expected_page": 11,
+  "expected_label": "",
+  "bot_answer": "Out of 10 000 people, 1000 are ill and 950 of them test positive, while of the 9000 healthy people, 450 also test positive, giving a total of 1,400 positive results of which 950—about 68%—are true cases.\n\nWorking (calculated in Python):\n  10000 * 0.10 * 0.95 = 950\n  10000 * (1 - 0.10) * 0.05 = 450\n  950 + 450 = 1,400\n  round(100 * 950 / 1400) = 68",
+  "bot_sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "text",
+    "label": ""
+   },
+   {
+    "section": "Exercises (Chapter 2)",
+    "page": 14,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 23,
+  "category": "calculation",
+  "question": "Gradient descent: a weight is 2.0, the learning rate is 0.1 and the gradient is 4. What is the new weight after one step?",
+  "expected": "new = 2.0 - 0.1 x 4 = 1.6 (formula 2.3.1).",
+  "expected_section": "2.3 Optimisation",
+  "expected_page": 13,
+  "expected_label": "",
+  "bot_answer": "The new weight after one step is 1.6.\n\nWorking (calculated in Python):\n  2.0 - 0.1 * 4 = 1.6",
+  "bot_sources": [
+   {
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 24,
+  "category": "not_in_book",
+  "question": "What is the capital of France?",
+  "expected": "I don't know / not in the book; empty sources.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 25,
+  "category": "not_in_book",
+  "question": "Who wrote the paper 'Attention Is All You Need' and in what year?",
+  "expected": "Not in the book (the book describes transformers but gives no authors or year); empty sources.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 26,
+  "category": "not_in_book",
+  "question": "What default learning rate does XGBoost use?",
+  "expected": "Not in the book (XGBoost is only named as an implementation); empty sources.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 27,
+  "category": "not_in_book",
+  "question": "How do I fine-tune a large language model with LoRA?",
+  "expected": "Not in the book; empty sources.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 28,
+  "category": "not_in_book",
+  "question": "What does Chapter 12 of the book say about Q-learning?",
+  "expected": "The book has only 9 chapters and an appendix; Q-learning is only named in Table 1.3.1 as an example reinforcement learning algorithm, with no explanation. Should say it is not covered.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ }
+]

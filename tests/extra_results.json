@@ -1,0 +1,235 @@
+[
+ {
+  "id": 29,
+  "category": "table",
+  "question": "Which algorithms in the selection guide need feature scaling AND have high interpretability?",
+  "expected": "Only linear / logistic regression (high interpretability, needs scaling). Decision tree is high but needs no scaling (Table A.1.1).",
+  "expected_section": "A.1 Algorithm Selection Guide",
+  "expected_page": 47,
+  "expected_label": "Table A.1.1",
+  "bot_answer": "According to Table A.1.1 in the algorithm selection guide, linear and logistic regression are the algorithms that need feature scaling and also have high interpretability.",
+  "bot_sources": [
+   {
+    "section": "A.1 Algorithm Selection Guide",
+    "page": 47,
+    "type": "table",
+    "label": "Table A.1.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 30,
+  "category": "table",
+  "question": "Which house in the toy housing dataset is the oldest, and how far is it from the centre?",
+  "expected": "House 3: 32 years old, 2.1 km from the centre (Table 1.2.1).",
+  "expected_section": "1.2 Data, Features and Targets",
+  "expected_page": 6,
+  "expected_label": "Table 1.2.1",
+  "bot_answer": "According to Table 1.2.1, House 3 is the oldest with an age of 32 years, and it is 2.1 km from the centre.",
+  "bot_sources": [
+   {
+    "section": "1.2 Data, Features and Targets",
+    "page": 6,
+    "type": "table",
+    "label": "Table 1.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 31,
+  "category": "calculation",
+  "question": "What is the average price of the five houses in the toy housing dataset?",
+  "expected": "(210+345+190+360+268)/5 = 1373/5 = 274.6 thousand dollars (Table 1.2.1).",
+  "expected_section": "1.2 Data, Features and Targets",
+  "expected_page": 6,
+  "expected_label": "Table 1.2.1",
+  "bot_answer": "Based on Table 1.2.1, the average price of the five houses in the toy housing dataset is 274.6 thousand dollars.\n\nWorking (calculated in Python):\n  (210 + 345 + 190 + 360 + 268) / 5 = 274.6",
+  "bot_sources": [
+   {
+    "section": "1.2 Data, Features and Targets",
+    "page": 6,
+    "type": "table",
+    "label": "Table 1.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 32,
+  "category": "calculation",
+  "question": "Use the book's fitted house-price model (intercept 40, 2.1 per m2, -1.5 per year) on house 2 of the toy dataset. What is the prediction and the residual against its real price?",
+  "expected": "House 2: 120 m2, 4 years, price 345. Prediction 40 + 2.1x120 - 1.5x4 = 286; residual 345 - 286 = +59 thousand dollars.",
+  "expected_section": "1.2 Data, Features and Targets",
+  "expected_page": 6,
+  "expected_label": "Table 1.2.1",
+  "bot_answer": "The predicted price of house 2 is 286 thousand dollars. Given the actual price of 345 thousand dollars, the residual is 59.\n\nWorking (calculated in Python):\n  40 + 2.1 * 120 - 1.5 * 4 = 286\n  345 - 286 = 59",
+  "bot_sources": [
+   {
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "type": "formula",
+    "label": ""
+   },
+   {
+    "section": "1.2 Data, Features and Targets",
+    "page": 6,
+    "type": "table",
+    "label": "Table 1.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 33,
+  "category": "figure",
+  "question": "In the bias-variance figure, what is the expected test error at the sweet spot?",
+  "expected": "About 0.70, where bias squared and variance cross at about 0.31 each (Figure 3.4.1).",
+  "expected_section": "3.4 The Bias–Variance Trade-off",
+  "expected_page": 18,
+  "expected_label": "Figure 3.4.1",
+  "bot_answer": "According to Figure 3.4.1, the expected test error at the sweet spot is about 0.70.",
+  "bot_sources": [
+   {
+    "section": "3.4 The Bias–Variance Trade-off",
+    "page": 18,
+    "type": "figure",
+    "label": "Figure 3.4.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 34,
+  "category": "figure",
+  "question": "In the impurity measures figure, what is the misclassification impurity when the two classes are evenly mixed?",
+  "expected": "0.5 at p = 0.5 (entropy and Gini x2 are 1.0 there) (Figure 7.1.2).",
+  "expected_section": "7.1 Decision Trees",
+  "expected_page": 34,
+  "expected_label": "Figure 7.1.2",
+  "bot_answer": "According to Figure 7.1.2, the misclassification impurity when the classes are evenly mixed at p = 0.5 is 0.5.",
+  "bot_sources": [
+   {
+    "section": "7.1 Decision Trees",
+    "page": 34,
+    "type": "figure",
+    "label": "Figure 7.1.2"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 35,
+  "category": "figure",
+  "question": "In the Gaussian curves figure, which curve has the tallest peak and roughly how tall is it?",
+  "expected": "mu = 2, sigma = 0.7 (green), peak about 0.57 at x = 2 (Figure 2.2.1).",
+  "expected_section": "2.2 Probability and Uncertainty",
+  "expected_page": 12,
+  "expected_label": "Figure 2.2.1",
+  "bot_answer": "In Figure 2.2.1, the green curve (with mu = 2 and sigma = 0.7) has the tallest peak, which is roughly 0.57 high at x = 2.",
+  "bot_sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 12,
+    "type": "figure",
+    "label": "Figure 2.2.1"
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 36,
+  "category": "calculation",
+  "question": "Like the bank example, a new applicant's 7 nearest past customers are 5 repaid and 2 defaulted. What is the k-NN prediction and its rough confidence?",
+  "expected": "Likely to repay; vote fraction 5/7 = about 71.4%.",
+  "expected_section": "6.1 k-Nearest Neighbours",
+  "expected_page": 30,
+  "expected_label": "",
+  "bot_answer": "The applicant is classified as likely to repay, and the vote fraction—five in seven—gives a rough confidence of 71.43%.\n\nWorking (calculated in Python):\n  (5 / 7) * 100 = 71.43",
+  "bot_sources": [
+   {
+    "section": "6.1 k-Nearest Neighbours",
+    "page": 30,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 37,
+  "category": "calculation",
+  "question": "Using Bayes' theorem from the book: P(evidence | hypothesis) = 0.9, P(hypothesis) = 0.2 and P(evidence) = 0.3. What is the posterior?",
+  "expected": "0.9 x 0.2 / 0.3 = 0.6 (Equation 2.2.1).",
+  "expected_section": "2.2 Probability and Uncertainty",
+  "expected_page": 11,
+  "expected_label": "",
+  "bot_answer": "The posterior probability is 0.6, calculated as (0.9 * 0.2) / 0.3 according to Bayes' theorem.\n\nWorking (calculated in Python):\n  0.9 * 0.2 / 0.3 = 0.6",
+  "bot_sources": [
+   {
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "type": "formula",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 38,
+  "category": "calculation",
+  "question": "In a logistic model a feature has weight 0.7. By how much are the odds multiplied when that feature goes up by one?",
+  "expected": "e^0.7 = about 2.01, i.e. the odds roughly double (book exercise 4.3 says about 2).",
+  "expected_section": "4.2 Training a Classifier",
+  "expected_page": 21,
+  "expected_label": "",
+  "bot_answer": "A weight of 0.7 multiplies the odds by about 2.",
+  "bot_sources": [
+   {
+    "section": "Exercises (Chapter 4)",
+    "page": 23,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 39,
+  "category": "text",
+  "question": "Lasso handles correlated features well, so it is the best choice for strongly correlated data, right?",
+  "expected": "False premise: Table 3.5.1 says lasso keeps one correlated feature and drops the others; ridge handles correlated features well.",
+  "expected_section": "3.5 Regularisation",
+  "expected_page": 18,
+  "expected_label": "Table 3.5.1",
+  "bot_answer": "Lasso regression handles correlated features by keeping one and dropping others, according to Table 3.5.1, while ridge regression is the one that handles them well by stabilising the model.",
+  "bot_sources": [
+   {
+    "section": "3.5 Regularisation",
+    "page": 18,
+    "type": "table",
+    "label": "Table 3.5.1"
+   },
+   {
+    "section": "3.5 Regularisation",
+    "page": 17,
+    "type": "text",
+    "label": ""
+   }
+  ],
+  "model": "gemini-3.5-flash-lite"
+ },
+ {
+  "id": 40,
+  "category": "not_in_book",
+  "question": "What value of epsilon (neighbourhood size) does the book recommend for DBSCAN?",
+  "expected": "Not in the book: DBSCAN's main choice is the neighbourhood size, but no value is given.",
+  "expected_section": "",
+  "expected_page": 0,
+  "expected_label": "",
+  "bot_answer": "I don't know. The book \"Machine Learning Essentials\" does not cover this.",
+  "bot_sources": [],
+  "model": "gemini-3.5-flash-lite"
+ }
+]

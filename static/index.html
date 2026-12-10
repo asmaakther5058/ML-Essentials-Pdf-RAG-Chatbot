@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ML Essentials Chatbot</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 1.4rem; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 10px; font-size: 1rem; }
+  button { padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+  .msg { margin: 16px 0; padding: 12px 14px; border-radius: 8px; white-space: pre-wrap; }
+  .q { background: #eef3ff; }
+  .a { background: #f5f5f5; }
+  .err { background: #ffecec; }
+  .src { font-size: .85rem; color: #555; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Machine Learning Essentials chatbot</h1>
+<p>Ask a question about the book. Answers come only from the book, with section and page.</p>
+<form id="f">
+  <input id="q" placeholder="e.g. Does ridge regression set weights to exactly zero?" autocomplete="off">
+  <button>Ask</button>
+</form>
+<div id="log"></div>
+<script>
+const log = document.getElementById("log");
+function add(cls, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls; d.textContent = text; log.prepend(d); return d;
+}
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = document.getElementById("q").value;
+  const box = add("a", "Thinking...");
+  add("q", q);
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+                                   body: JSON.stringify({question: q})});
+    const data = await r.json();
+    if (!r.ok) { box.className = "msg err"; box.textContent = "Error: " + JSON.stringify(data.detail); return; }
+    box.textContent = data.answer;
+    if (data.sources.length) {
+      const s = document.createElement("div"); s.className = "src";
+      s.textContent = "Sources: " + data.sources.map(x =>
+        `${x.label || x.type} (section ${x.section}, page ${x.page})`).join("; ");
+      box.appendChild(s);
+    }
+  } catch (err) { box.className = "msg err"; box.textContent = "Error: " + err; }
+};
+</script>
+</body>
+</html>
